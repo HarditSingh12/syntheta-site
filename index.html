@@ -101,6 +101,29 @@
   .who h3{margin:0 0 6px;font-size:18px;font-weight:600}
   .who p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
 
+
+  /* benchmarks */
+  .bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+  .stat{padding:26px;border:1px solid var(--line);border-top:3px solid var(--accent);display:flex;flex-direction:column;gap:8px}
+  .stat b{font:500 clamp(40px,4.4vw,56px)/1 'Playfair Display',Georgia,serif;color:var(--accent)}
+  .stat h3{margin:0;font-size:18px;font-weight:600}
+  .stat p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  .btable{width:100%;border-collapse:collapse;margin-top:clamp(36px,4vw,56px);font-size:15.5px}
+  .btable th,.btable td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}
+  .btable th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .btable td.win{color:var(--accent);font-weight:600}
+  .speed{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+  .speed h3{margin:0 0 12px;font-size:clamp(24px,2.6vw,32px);font-weight:600}
+  .speed p{margin:0 0 10px;color:var(--muted);font-size:16px;line-height:1.55}
+  .roof{width:100%;height:auto;font:12px 'Space Grotesk',sans-serif;fill:var(--muted)}
+  .roof .g{stroke:var(--line)} .roof .r{fill:none;stroke:var(--text);stroke-width:2.2}
+  .roof .p{fill:rgba(10,122,85,.55)} .roof .s{fill:#EC6E4E} .roof .lab{fill:var(--text);font-size:12.5px}
+  .note{margin-top:28px;font-size:13.5px;color:var(--muted);max-width:80ch}
+  .wmfig{margin:clamp(48px,6vw,80px) 0 0}
+  .wmfig img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+  .wmfig .cols{display:grid;grid-template-columns:repeat(6,1fr);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;text-align:center}
+  .wmfig figcaption{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5;max-width:80ch}
+
   /* about */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
   .about p:not(.kicker){margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.4}
@@ -125,6 +148,8 @@
     .arrow{transform:rotate(90deg);text-align:left;width:28px}
     .tiles{grid-template-columns:minmax(0,1fr)}
     .about{grid-template-columns:minmax(0,1fr)}
+    .bench{grid-template-columns:minmax(0,1fr)}
+    .speed{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:520px){
     .right .btn{display:none}
@@ -141,7 +166,7 @@
 <header>
   <div class="wrap nav">
     <a href="#top" class="brand"><img src="favicon.svg" alt="" aria-hidden="true">Syntheta AI</a>
-    <nav class="links" aria-label="Site"><a href="#make">Make</a><a href="#for">For</a><a href="#about">About</a></nav>
+    <nav class="links" aria-label="Site"><a href="#make">Make</a><a href="#for">For</a><a href="#benchmarks">Benchmarks</a><a href="#about">About</a></nav>
     <div class="right">
       <a href="https://forms.gle/CumqUy96U7myvJM66" target="_blank" rel="noopener" class="btn sm" data-analytics="beta-request">Request beta access</a>
     </div>
@@ -204,6 +229,44 @@
         <div><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#0A7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h6M11 2v8L4 22a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-12V2M7 17h12"/></svg><div><h3>Research labs</h3><p>New tasks and rooms on demand, with labels you can trust.</p></div></div>
         <div><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#0A7A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a6 6 0 0 0-6 8L3 18a3 3 0 0 0 5 5l7-7a6 6 0 0 0 8-6l-4 1-2-2 1-4z"/></svg><div><h3>Builders</h3><p>A free way to build a robot world and try your ideas in it.</p></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="block">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Benchmarks</p>
+      <h2 class="serif" data-reveal>Small, fast, and measured on real footage.</h2>
+      <div class="bench">
+        <div class="stat" data-reveal><b>+4.2 dB</b><h3>Real first-person video</h3><p>On held-out household footage it never trained on (Stera-10M), our world model beats the static-frame baseline by 4.2 dB, and wins on every real test set we run.</p></div>
+        <div class="stat" data-reveal><b>+7.4 dB</b><h3>It remembers</h3><p>When the camera comes back to a place it has seen, our 3D memory redraws it instead of re-imagining it: 29.2 dB with memory against 21.8 dB without, on our simulated revisit test.</p></div>
+        <div class="stat" data-reveal><b>0</b><h3>Real robot frames in training</h3><p>Trained only on simulated data, it predicts a real robot arm's camera view better than the static baseline on every recorded run it was tested on.</p></div>
+      </div>
+      <table class="btable" data-reveal>
+        <thead><tr><th>Held-out test</th><th>Static frame</th><th>Syntheta</th></tr></thead>
+        <tbody>
+          <tr><td>Stera-10M, first-person household video (PSNR)</td><td>12.37</td><td class="win">16.60</td></tr>
+          <tr><td>EMG-1, industrial workstation video (PSNR)</td><td>14.16</td><td class="win">17.51</td></tr>
+          <tr><td>Phone captures with sensor depth (PSNR)</td><td>13.82</td><td class="win">15.88</td></tr>
+          <tr><td>MemoBench real-world split, 164 clips, official scoring (SSIM)</td><td>0.605</td><td class="win">0.668</td></tr>
+          <tr><td>MemoBench real-world, after an object returns into view (PSNR)</td><td>15.59</td><td class="win">16.27</td></tr>
+          <tr><td>Real robot arm, trained on simulation only, 6 runs (PSNR)</td><td>18.54</td><td class="win">20.46</td></tr>
+          <tr><td>Real robot arm, edge match</td><td>0.451</td><td class="win">0.517</td></tr>
+        </tbody>
+      </table>
+      <figure class="wmfig" data-reveal>
+        <div class="cols" aria-hidden="true"><span>True</span><span>Predicted</span><span>Predicted depth</span><span>True</span><span>Predicted</span><span>Predicted depth</span></div>
+        <img src="samples/wm_sim_truth_vs_prediction.jpg" alt="Two simulated robot-arm runs: true frames, our world model's predicted frames and its predicted depth, side by side over time" loading="lazy" width="1152" height="768">
+        <figcaption>Two simulated robot-arm runs, top to bottom over time. Given only the first frame and the arm's planned motion, our world model predicts each next frame and its depth, and keeps the arm's pose and shadow in step with the truth.</figcaption>
+      </figure>
+      <div class="speed">
+        <div data-reveal><svg viewBox="0 0 560 320" role="img" aria-label="Roofline of our world model on a laptop CPU" class="roof"><line x1="56.0" y1="18" x2="56.0" y2="274" class="g"/><text x="56.0" y="292" text-anchor="middle">1</text><line x1="218.7" y1="18" x2="218.7" y2="274" class="g"/><text x="218.7" y="292" text-anchor="middle">10</text><line x1="381.3" y1="18" x2="381.3" y2="274" class="g"/><text x="381.3" y="292" text-anchor="middle">100</text><line x1="544.0" y1="18" x2="544.0" y2="274" class="g"/><text x="544.0" y="292" text-anchor="middle">1000</text><line x1="56" y1="274.0" x2="544" y2="274.0" class="g"/><text x="48" y="278.0" text-anchor="end">1</text><line x1="56" y1="170.7" x2="544" y2="170.7" class="g"/><text x="48" y="174.7" text-anchor="end">10</text><line x1="56" y1="67.3" x2="544" y2="67.3" class="g"/><text x="48" y="71.3" text-anchor="end">100</text><polyline class="r" points="56.0,177.7 254.7,51.4 544.0,51.4"/><text x="458.9" y="43.4" text-anchor="middle" class="lab">CPU peak 142 GFLOP/s</text><text x="79.8" y="152.6" class="lab" transform="rotate(-33 79.8 152.6)">memory 8.6 GB/s</text><circle cx="385.8" cy="59.9" r="5.5" class="p"/><circle cx="425.5" cy="54.9" r="5.1" class="p"/><circle cx="387.2" cy="66.1" r="4.8" class="p"/><circle cx="231.4" cy="126.0" r="4.6" class="p"/><circle cx="428.4" cy="58.3" r="4.6" class="p"/><circle cx="357.5" cy="67.4" r="4.4" class="p"/><circle cx="357.5" cy="66.7" r="4.4" class="p"/><circle cx="253.5" cy="144.3" r="4.3" class="p"/><circle cx="402.3" cy="60.8" r="4.2" class="p"/><circle cx="402.3" cy="60.6" r="4.2" class="p"/><circle cx="382.1" cy="70.4" r="4.2" class="p"/><circle cx="327.8" cy="79.0" r="4.0" class="p"/><circle cx="299.7" cy="104.5" r="4.0" class="p"/><circle cx="276.3" cy="101.7" r="4.0" class="p"/><circle cx="410.8" cy="66.6" r="3.9" class="p"/><circle cx="410.8" cy="65.9" r="3.9" class="p"/><circle cx="377.2" cy="78.7" r="3.8" class="p"/><circle cx="377.2" cy="78.0" r="3.8" class="p"/><circle cx="354.2" cy="79.2" r="3.8" class="p"/><circle cx="377.2" cy="75.6" r="3.8" class="p"/><circle cx="174.1" cy="156.9" r="3.7" class="p"/><circle cx="144.7" cy="179.4" r="3.7" class="p"/><circle cx="349.5" cy="86.3" r="3.6" class="p"/><circle cx="302.3" cy="96.4" r="3.6" class="p"/><circle cx="207.8" cy="145.1" r="3.4" class="p"/><circle cx="235.6" cy="156.5" r="3.3" class="p"/><circle cx="335.7" cy="74.8" r="7" class="s"/><text x="335.7" y="132.8" text-anchor="middle" class="lab">whole frame, 85 GFLOP/s</text><text x="300" y="312" text-anchor="middle">work per byte moved (FLOP/byte)</text><text x="14" y="146" text-anchor="middle" transform="rotate(-90 14 146)">GFLOP/s reached</text></svg></div>
+        <div data-reveal>
+          <h3>Real time on a laptop, no GPU</h3>
+          <p><b style="color:var(--text)">15 frames a second</b> (65 ms a frame) on an ordinary laptop processor, from a <b style="color:var(--text)">12.7 MB</b> model that runs fully on the device, offline. Each frame needs just <b style="color:var(--text)">5.5 billion operations</b>.</p>
+          <p>The roofline shows it uses that processor well: the whole frame reaches 59% of the chip's peak, and its main layers up to 93%. It is limited by compute, not memory, so it runs faster on faster processors.</p>
+        </div>
+      </div>
+      <p class="note" data-reveal>Every number is our own measurement on held-out data, against the static-frame baseline (the first frame repeated). PSNR in dB, higher is better. Speed measured on a 6-thread laptop CPU, 128 by 128 frames.</p>
     </div>
   </section>
 
