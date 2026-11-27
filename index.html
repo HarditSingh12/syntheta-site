@@ -118,6 +118,8 @@
   .roof{width:100%;height:auto;font:12px 'Space Grotesk',sans-serif;fill:var(--muted)}
   .roof .g{stroke:var(--line)} .roof .r{fill:none;stroke:var(--text);stroke-width:2.2}
   .roof .p{fill:rgba(10,122,85,.55)} .roof .s{fill:#EC6E4E} .roof .lab{fill:var(--text);font-size:12.5px}
+  .memo{margin-top:clamp(40px,5vw,64px)}
+  .memo .kicker{margin-bottom:18px}
   .note{margin-top:28px;font-size:13.5px;color:var(--muted);max-width:80ch}
   .wmfig{margin:clamp(48px,6vw,80px) 0 0}
   .wmfig img{width:100%;height:auto;display:block;border:1px solid var(--line)}
@@ -233,6 +235,15 @@
         <div class="stat" data-reveal><b>2.6&times;</b><h3>Less error on real first-person video</h3><p>Ahead of the static-frame baseline on held-out household footage it never trained on.</p></div>
         <div class="stat" data-reveal><b>5.5&times;</b><h3>Less error when it looks back</h3><p>Its 3D memory redraws places it has already seen, on our simulated revisit test.</p></div>
         <div class="stat" data-reveal><b>15 fps</b><h3>On a laptop, no GPU</h3><p>Real time on an ordinary laptop processor, from a 12.7 MB model that runs offline.</p></div>
+      </div>
+      <div class="memo" data-reveal>
+        <p class="kicker">MemoBench, against 10 published world models</p>
+        <div class="bench">
+          <div class="stat"><b>#1</b><h3>SSIM, best of all 11</h3><p>We score 0.544; the best published model scores 0.523.</p></div>
+          <div class="stat"><b>#2</b><h3>PSNR, second of 11</h3><p>Ahead of 9 of the 10 published models, including Wan2.2, HunyuanWorldPlay and LingBot-World. Only Stable Virtual Camera is ahead, at 15.36 against our 15.24.</p></div>
+          <div class="stat"><b>12.7 MB</b><h3>Laptop-sized</h3><p>We do this with a 12.7 MB model that runs at 15 frames a second on a laptop processor, with no GPU.</p></div>
+        </div>
+        <p class="note">MemoBench (MIT), all 360 clips, its official scoring code, our runs at 81 frames. Published models' scores from the MemoBench paper (arXiv 2606.27537, Table 2); some of them were run at other clip lengths and resolutions.</p>
       </div>
       <p data-reveal style="margin-top:28px"><a class="btn" href="benchmarks.html">See all benchmarks</a></p>
       <p class="note" data-reveal>Error = mean squared pixel error against the true frames, compared with the static-frame baseline (the first frame repeated).</p>
